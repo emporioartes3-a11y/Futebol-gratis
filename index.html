@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b13">
+<title>Futebol Grátis</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{color-scheme:dark;--bg:#07130f;--panel:#10251b;--green:#21c46b;--muted:#a9b8ae}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#0b2418,#07130f 55%);color:#f4fff7;font:16px system-ui,Arial}
+header{padding:25px 18px 18px;background:#071b13;border-bottom:1px solid #244333;position:sticky;top:0;z-index:2}
+.brand{font-size:24px;font-weight:850;letter-spacing:.2px}.brand span{color:var(--green)}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+nav{display:flex;gap:8px;padding:12px 14px;overflow:auto;background:#0a1b13;position:sticky;top:82px;z-index:2}
+nav button,.filter{border:1px solid #31513e;background:#12291e;color:#eafff0;padding:10px 14px;border-radius:22px;white-space:nowrap}
+nav button.active,.filter.active{background:var(--green);color:#062012;border-color:var(--green);font-weight:700}
+main{padding:16px;max-width:760px;margin:auto}.hero{background:linear-gradient(120deg,#14552f,#10291d);padding:18px;border-radius:18px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 7px}.hero p{margin:0;color:#d6f4df;font-size:14px;line-height:1.5}
+h2{font-size:18px;margin:20px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid #244333;border-radius:15px;padding:14px}
+.card h3{margin:0 0 5px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+a.cta{display:inline-block;margin-top:12px;background:var(--green);color:#052012;text-decoration:none;font-weight:750;padding:9px 12px;border-radius:10px;font-size:13px}
+.list{display:grid;gap:9px}.league{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid #244333;border-radius:13px;padding:12px}
+.ball{width:38px;height:38px;display:grid;place-items:center;background:#1c3c2a;border-radius:12px;font-size:20px}.league strong{display:block}.league small{color:var(--muted)}
+.notice{margin-top:16px;padding:13px;border-radius:12px;background:#302815;border:1px solid #695329;color:#f8e9bd;font-size:13px;line-height:1.5}
+.hidden{display:none}.empty{padding:18px;border:1px dashed #45634f;border-radius:14px;color:var(--muted);line-height:1.5}
+footer{padding:25px 16px 40px;text-align:center;color:var(--muted);font-size:12px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div class="brand">⚽ Futebol <span>Grátis</span></div><div class="sub">Futebol nacional e internacional no seu celular</div></header>
+<nav>
+<button class="active" data-tab="inicio">Início</button><button data-tab="ao-vivo">Assistir</button><button data-tab="ligas">Campeonatos</button><button data-tab="agenda">Jogos</button>
+</nav>
+<main>
+<section id="inicio">
+<div class="hero"><h1>Seu futebol em um só lugar</h1><p>Encontre transmissões oficiais gratuitas, acompanhe campeonatos e confira onde procurar os jogos.</p></div>
+<h2>Onde assistir de graça</h2>
+<div class="grid">
+<div class="card"><h3>📺 CazéTV</h3><p>Jogos selecionados e eventos esportivos ao vivo no YouTube.</p><a class="cta" href="https://www.youtube.com/@CazeTV" target="_blank" rel="noopener">Abrir canal</a></div>
+<div class="card"><h3>🟢 ge TV</h3><p>Transmissões e programas esportivos selecionados.</p><a class="cta" href="https://www.youtube.com/@getv" target="_blank" rel="noopener">Abrir canal</a></div>
+<div class="card"><h3>🐐 Canal GOAT</h3><p>Futebol e eventos selecionados no YouTube.</p><a class="cta" href="https://www.youtube.com/@canalgoatbr" target="_blank" rel="noopener">Abrir canal</a></div>
+<div class="card"><h3>🌍 FIFA+</h3><p>Partidas e competições selecionadas pela FIFA.</p><a class="cta" href="https://www.plus.fifa.com/" target="_blank" rel="noopener">Abrir FIFA+</a></div>
+<div class="card"><h3>📡 Globoplay</h3><p>Confira o sinal gratuito da TV Globo e a programação disponível.</p><a class="cta" href="https://globoplay.globo.com/" target="_blank" rel="noopener">Abrir Globoplay</a></div>
+<div class="card"><h3>▶️ SBT ao vivo</h3><p>Confira a programação aberta e os jogos exibidos.</p><a class="cta" href="https://www.sbt.com.br/" target="_blank" rel="noopener">Abrir SBT</a></div>
+</div>
+<div class="notice"><b>Importante:</b> nenhuma plataforma gratuita transmite todos os jogos. A disponibilidade depende dos direitos de cada campeonato e da partida. Este aplicativo não hospeda vídeos nem oferece canais pagos.</div>
+</section>
+<section id="ao-vivo" class="hidden">
+<div class="hero"><h1>Assistir futebol</h1><p>Toque em uma plataforma oficial para ver as transmissões que estiverem disponíveis gratuitamente.</p></div>
+<div class="list" id="streams"></div>
+<div class="notice">Se o jogo não aparecer ao vivo, consulte a programação oficial da emissora ou do canal. Não instale APKs desconhecidos que prometem todos os canais.</div>
+</section>
+<section id="ligas" class="hidden">
+<div class="hero"><h1>Campeonatos</h1><p>Escolha uma competição para acompanhar notícias, tabela e programação em fontes oficiais.</p></div>
+<div class="list" id="leagues"></div>
+</section>
+<section id="agenda" class="hidden">
+<div class="hero"><h1>Jogos e horários</h1><p>Esta versão inicial ainda não tem placares ou calendário automático.</p></div>
+<div class="empty">Para ver a agenda atualizada, consulte os calendários oficiais e os canais de transmissão. Uma próxima versão pode integrar uma fonte de dados esportivos licenciada.</div>
+<div class="grid" style="margin-top:12px">
+<div class="card"><h3>CBF</h3><p>Competições nacionais e calendário.</p><a class="cta" href="https://www.cbf.com.br/" target="_blank" rel="noopener">Consultar</a></div>
+<div class="card"><h3>UEFA</h3><p>Champions League e torneios europeus.</p><a class="cta" href="https://www.uefa.com/" target="_blank" rel="noopener">Consultar</a></div>
+<div class="card"><h3>CONMEBOL</h3><p>Libertadores e Sul-Americana.</p><a class="cta" href="https://www.conmebol.com/" target="_blank" rel="noopener">Consultar</a></div>
+</div>
+</section>
+</main>
+<footer>Futebol Grátis • Aplicativo independente e gratuito.<br>Marcas e transmissões pertencem aos respectivos titulares.</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab));window.scrollTo(0,0)}));
+const streamData=[
+['CazéTV','Jogos selecionados no YouTube','https://www.youtube.com/@CazeTV','📺'],
+['ge TV','Transmissões selecionadas','https://www.youtube.com/@getv','🟢'],
+['Canal GOAT','Jogos e eventos selecionados','https://www.youtube.com/@canalgoatbr','🐐'],
+['FIFA+','Futebol internacional selecionado','https://www.plus.fifa.com/','🌍'],
+['Globoplay','Sinal aberto da TV Globo, conforme a região','https://globoplay.globo.com/','📡'],
+['SBT','Programação e transmissões abertas','https://www.sbt.com.br/','▶️']
+];
+document.getElementById('streams').innerHTML=streamData.map(s=>`<div class="league"><div class="ball">${s[3]}</div><div style="flex:1"><strong>${s[0]}</strong><small>${s[1]}</small></div><a class="cta" style="margin:0" href="${s[2]}" target="_blank" rel="noopener">Abrir</a></div>`).join('');
+const leagueData=[
+['Brasileirão Série A','Brasil','https://www.cbf.com.br/'],['Brasileirão Série B','Brasil','https://www.cbf.com.br/'],['Copa do Brasil','Brasil','https://www.cbf.com.br/'],['Libertadores','América do Sul','https://www.conmebol.com/'],['Sul-Americana','América do Sul','https://www.conmebol.com/'],['Champions League','Europa','https://www.uefa.com/uefachampionsleague/'],['Europa League','Europa','https://www.uefa.com/uefaeuropaleague/'],['Premier League','Inglaterra','https://www.premierleague.com/'],['La Liga','Espanha','https://www.laliga.com/'],['Bundesliga','Alemanha','https://www.bundesliga.com/'],['Serie A','Itália','https://www.legaseriea.it/'],['Ligue 1','França','https://www.ligue1.com/'],['Mundial de Clubes','Mundo','https://www.fifa.com/'],['Futebol feminino','Mundo','https://www.fifa.com/']
+];
+document.getElementById('leagues').innerHTML=leagueData.map(l=>`<div class="league"><div class="ball">⚽</div><div style="flex:1"><strong>${l[0]}</strong><small>${l[1]}</small></div><a class="cta" style="margin:0" href="${l[2]}" target="_blank" rel="noopener">Ver</a></div>`).join('');
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

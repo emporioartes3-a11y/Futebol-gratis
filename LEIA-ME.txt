@@ -1,0 +1,28 @@
+FUTEBOL GRÁTIS — primeira versão
+
+O que é:
+- Aplicativo web instalável (PWA), feito para Android.
+- Links para canais e serviços oficiais que podem oferecer partidas gratuitas.
+- Lista de campeonatos e links para calendários oficiais.
+
+Importante:
+- Esta versão NÃO é um APK nativo.
+- Não transmite nem hospeda jogos.
+- Não há placar/agenda automática nesta primeira versão.
+- A disponibilidade gratuita muda conforme os direitos de transmissão.
+
+Como testar:
+1. Extraia o ZIP.
+2. Hospede os arquivos em um site HTTPS (por exemplo, GitHub Pages).
+3. Abra o endereço no Chrome do Android.
+4. Menu ⋮ > "Instalar app" ou "Adicionar à tela inicial".
+
+Para publicar no GitHub Pages:
+1. Crie um repositório público no GitHub.
+2. Envie index.html, manifest.json e sw.js para a raiz.
+3. Abra Settings > Pages.
+4. Em Build and deployment, escolha Deploy from a branch.
+5. Escolha main e /(root), depois Save.
+6. Aguarde o endereço aparecer em Settings > Pages.
+
+Este pacote não contém transmissões protegidas por direitos autorais.
